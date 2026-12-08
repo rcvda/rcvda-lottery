@@ -1,0 +1,195 @@
+/* RCVDA Lottery — "30 Years of the National Lottery" funding dashboard.
+   Chrome (text, panels, borders, links, backgrounds, dark mode) is inherited
+   from the active rcvda-base skin: each component token below resolves from the
+   theme's --wp--preset--color--* tokens (DESIGN.md hex as a fallback for use
+   outside the theme), so the dashboard tracks the site palette and dark mode and
+   defines no chrome of its own. The one mapping token, --card, resolves to the
+   theme's `base` in light and `surface` in dark, so panels read as white cards in
+   light mode and proper dark panels in dark mode.
+   The only colours the plugin owns outright are the data scales — the National
+   Lottery good-cause colours (DESIGN.md "National Lottery good-cause colours",
+   light + dark variants) and the two concentration-line colours. The Tees Valley
+   lens highlight uses rcvda-core's shared --tv-navy token. */
+
+.rcvda-lottery{
+  /* chrome tokens, resolved from rcvda-base (auto-flip with the theme) */
+  --card:var(--wp--preset--color--base,#FFFFFF);
+  --panel-2:color-mix(in srgb, var(--wp--preset--color--divider,#D4DEEA) 42%, var(--card));
+  --ink:var(--wp--preset--color--contrast,#0E1F40);
+  --text:var(--wp--preset--color--contrast,#0E1F40);
+  --muted:var(--wp--preset--color--muted,#51607A);
+  --faint:color-mix(in srgb, var(--wp--preset--color--muted,#51607A) 62%, transparent);
+  --border:var(--wp--preset--color--divider,#D4DEEA);
+  --border-strong:color-mix(in srgb, var(--wp--preset--color--muted,#51607A) 55%, var(--border));
+  --accent:var(--wp--preset--color--brand-light,#033E8C);
+  --tv:var(--tv-navy,#2A3B72);
+  --grid:var(--wp--preset--color--divider,#D4DEEA);
+  /* National Lottery good-cause colours — DESIGN.md (light) */
+  --t-comm:#E9218A; --t-arts:#C98713; --t-herit:#007FA1; --t-sport:#003F69; --t-mill:#707070;
+  /* North East authority colours — DESIGN.md "North East authority colours" (light). The 5 TV boroughs come from rcvda-core's --la-* tokens; these are the 7 NECA members. */
+  --ne-newcastle:#4D5070; --ne-gateshead:#0B5E96; --ne-ntyneside:#2A1E9C; --ne-styneside:#3596D0; --ne-sunderland:#ED0039; --ne-northumberland:#F9DD00; --ne-durham:#003D66;
+  /* combined-authority identity, for the TV-vs-North-East-MSA comparison only: TVCA navy (--tv-navy) vs North East MSA red #E4003B (hero red, North East MSA brand guidelines v2.0; the body was the North East Combined Authority / "NECA red" in DESIGN.md until renamed 18/05/2026). Never on a single authority. */
+  --neca:#E4003B;
+  /* concentration lines (not good causes): estate accent + a distinct green */
+  --conc-a:var(--wp--preset--color--brand-light,#033E8C); --conc-b:#1E7A52;
+  /* theme-aware tooltip (dedicated tokens — never bound to a flipping chrome token) */
+  --tip-bg:var(--wp--preset--color--contrast,#0E1F40); --tip-ink:var(--wp--preset--color--base,#FFFFFF);
+  color:var(--text);
+}
+/* dark overrides — the data scales and tooltip don't auto-flip; chrome tokens above do */
+html[data-theme="dark"] .rcvda-lottery{
+  --card:var(--wp--preset--color--surface,#16284A);
+  --t-arts:#F8A717; --t-sport:#0072D6; --t-mill:#8A8A8A;
+  --ne-newcastle:#717EFA; --ne-gateshead:#9CC3F3; --ne-ntyneside:#9881B0; --ne-styneside:#7EA8D6; --ne-sunderland:#D56970; --ne-northumberland:#D6C100; --ne-durham:#00B2FF;
+  --conc-b:#3DBE78;
+  --tip-bg:var(--wp--preset--color--surface,#16284A); --tip-ink:var(--wp--preset--color--contrast,#E8EEF6);
+}
+@media (prefers-color-scheme:dark){
+  html:not([data-theme]) .rcvda-lottery{
+    --card:var(--wp--preset--color--surface,#16284A);
+    --t-arts:#F8A717; --t-sport:#0072D6; --t-mill:#8A8A8A;
+    --ne-newcastle:#717EFA; --ne-gateshead:#9CC3F3; --ne-ntyneside:#9881B0; --ne-styneside:#7EA8D6; --ne-sunderland:#D56970; --ne-northumberland:#D6C100; --ne-durham:#00B2FF;
+    --conc-b:#3DBE78;
+    --tip-bg:var(--wp--preset--color--surface,#16284A); --tip-ink:var(--wp--preset--color--contrast,#E8EEF6);
+  }
+}
+
+.rcvda-lottery *{box-sizing:border-box}
+.rcvda-lottery .wrap{max-width:1240px;margin:0 auto;}
+.rcvda-lottery a{color:var(--accent)}
+.rcvda-lottery h1,.rcvda-lottery h2,.rcvda-lottery h3{color:var(--ink);margin:0;font-family:inherit;font-weight:800;text-wrap:balance;letter-spacing:-.01em}
+.rcvda-lottery .tnum{font-variant-numeric:tabular-nums;font-feature-settings:"tnum";}
+
+/* Header */
+.rcvda-lottery .masthead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:22px}
+.rcvda-lottery .title-block h1{font-size:clamp(1.6rem,3.2vw,2.3rem);line-height:1.05}
+.rcvda-lottery .title-block .eyebrow{font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--accent);font-weight:700;margin-bottom:7px}
+.rcvda-lottery .title-block p.sub{margin:8px 0 0;color:var(--muted);font-size:.95rem;max-width:62ch}
+
+/* Controls */
+.rcvda-lottery .controls{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 3px rgba(14,31,64,.05);
+  padding:16px 18px;margin-bottom:22px;display:flex;flex-direction:column;gap:15px}
+.rcvda-lottery .ctl-row{display:flex;flex-wrap:wrap;gap:18px 26px;align-items:flex-end}
+.rcvda-lottery .ctl{display:flex;flex-direction:column;gap:7px}
+.rcvda-lottery .ctl-label{font-size:.7rem;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rcvda-lottery .seg{display:inline-flex;background:var(--panel-2);border:1px solid var(--border);border-radius:10px;padding:3px}
+.rcvda-lottery .seg button{border:0;background:transparent;color:var(--text);font:inherit;font-size:.82rem;font-weight:600;
+  padding:7px 14px;border-radius:7px;cursor:pointer;white-space:nowrap}
+.rcvda-lottery .seg button[aria-pressed="true"]{background:var(--accent);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.15)}
+/* in dark mode --brand-light resolves to a light blue (#6f97c8), a light fill — white text fails AA, so active-button text goes dark (DESIGN.md: text on fills in dark mode) */
+html[data-theme="dark"] .rcvda-lottery .seg button[aria-pressed="true"]{color:#10203F}
+@media (prefers-color-scheme:dark){html:not([data-theme]) .rcvda-lottery .seg button[aria-pressed="true"]{color:#10203F}}
+.rcvda-lottery select.la-pick{font:inherit;font-size:.82rem;color:var(--text);background:var(--panel-2);border:1px solid var(--border);
+  border-radius:9px;padding:8px 12px;min-width:190px;cursor:pointer}
+.rcvda-lottery .chips{display:flex;flex-wrap:wrap;gap:7px}
+.rcvda-lottery .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--panel-2);
+  color:var(--text);border-radius:999px;padding:6px 12px 6px 10px;cursor:pointer;font-size:.82rem;font-weight:600;user-select:none}
+.rcvda-lottery .chip .dot{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.rcvda-lottery .chip[aria-pressed="false"]{opacity:.4;text-decoration:line-through;text-decoration-thickness:1px}
+.rcvda-lottery .chip:hover{border-color:var(--border-strong)}
+.rcvda-lottery .year-wrap{min-width:280px;flex:1 1 320px}
+.rcvda-lottery .year-read{font-variant-numeric:tabular-nums;font-size:.82rem;color:var(--ink);font-weight:600}
+.rcvda-lottery .dual{position:relative;height:30px;margin-top:4px}
+.rcvda-lottery .dual input[type=range]{position:absolute;left:0;top:0;width:100%;margin:0;background:none;pointer-events:none;-webkit-appearance:none;appearance:none;height:30px}
+.rcvda-lottery .dual input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;pointer-events:auto;width:17px;height:17px;border-radius:50%;
+  background:var(--accent);border:2px solid var(--card);box-shadow:0 1px 3px rgba(0,0,0,.3);cursor:pointer;margin-top:-1px}
+.rcvda-lottery .dual input[type=range]::-moz-range-thumb{pointer-events:auto;width:15px;height:15px;border-radius:50%;background:var(--accent);
+  border:2px solid var(--card);cursor:pointer}
+.rcvda-lottery .dual .track{position:absolute;top:13px;left:0;right:0;height:4px;border-radius:2px;background:var(--border)}
+.rcvda-lottery .dual .track .fill{position:absolute;top:0;height:100%;border-radius:2px;background:var(--accent)}
+.rcvda-lottery .presets{display:flex;gap:6px}
+.rcvda-lottery .presets button{border:1px solid var(--border);background:var(--panel-2);color:var(--muted);border-radius:7px;
+  padding:5px 10px;font-size:.72rem;font:inherit;cursor:pointer;font-weight:600}
+.rcvda-lottery .presets button:hover{color:var(--ink);border-color:var(--border-strong)}
+.rcvda-lottery .reset{margin-left:auto;border:0;background:transparent;color:var(--accent);cursor:pointer;font:inherit;
+  font-size:.82rem;font-weight:700;padding:6px 2px}
+.rcvda-lottery .reset:hover{text-decoration:underline}
+.rcvda-lottery .scope-note{font-size:.8rem;color:var(--muted)}
+.rcvda-lottery .scope-note b{color:var(--ink);font-weight:700}
+
+/* KPI */
+.rcvda-lottery .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:22px}
+.rcvda-lottery .kpi{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:15px 16px;box-shadow:0 1px 3px rgba(14,31,64,.05)}
+.rcvda-lottery .kpi .k-label{font-size:.72rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700}
+.rcvda-lottery .kpi .k-val{font-weight:800;color:var(--ink);font-size:clamp(1.25rem,2.4vw,1.7rem);line-height:1.1;margin-top:8px;letter-spacing:-.02em}
+.rcvda-lottery .kpi .k-val .u{font-size:.62em;color:var(--muted);font-weight:700;margin-left:1px}
+.rcvda-lottery .kpi .k-sub{font-size:.75rem;color:var(--muted);margin-top:5px;font-variant-numeric:tabular-nums}
+
+/* Panels grid */
+.rcvda-lottery .grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.rcvda-lottery .panel{background:var(--card);border:1px solid var(--border);border-radius:14px;box-shadow:0 1px 3px rgba(14,31,64,.05);padding:18px 18px 20px}
+.rcvda-lottery .panel.wide{grid-column:1 / -1}
+.rcvda-lottery .panel-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:16px}
+.rcvda-lottery .panel-head h2{font-size:1.05rem;font-weight:800}
+.rcvda-lottery .panel-head .hint{font-size:.75rem;color:var(--faint)}
+.rcvda-lottery .metric-toggle{display:inline-flex;background:var(--panel-2);border:1px solid var(--border);border-radius:8px;padding:2px}
+.rcvda-lottery .metric-toggle button{border:0;background:transparent;color:var(--muted);font:inherit;font-size:.75rem;font-weight:700;
+  padding:5px 11px;border-radius:6px;cursor:pointer}
+.rcvda-lottery .metric-toggle button[aria-pressed="true"]{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+
+/* Bar lists */
+.rcvda-lottery .barlist{display:flex;flex-direction:column;gap:11px}
+.rcvda-lottery .barrow{display:grid;grid-template-columns:150px 1fr;gap:12px;align-items:center;cursor:default}
+.rcvda-lottery .barrow.clickable{cursor:pointer}
+.rcvda-lottery .barrow .bl-name{font-size:.81rem;color:var(--text);display:flex;align-items:center;gap:8px;min-width:0}
+.rcvda-lottery .barrow .bl-name .sw{width:10px;height:10px;border-radius:3px;flex:0 0 auto}
+.rcvda-lottery .barrow .bl-name span.nm{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rcvda-lottery .barrow.clickable:hover .bl-name span.nm{color:var(--ink);text-decoration:underline;text-decoration-color:var(--border-strong)}
+.rcvda-lottery .bl-track{position:relative;height:26px;background:var(--panel-2);border-radius:6px;overflow:hidden}
+.rcvda-lottery .bl-fill{position:absolute;left:0;top:0;height:100%;border-radius:6px;transition:width .45s cubic-bezier(.22,.61,.36,1)}
+.rcvda-lottery .bl-val{position:absolute;right:9px;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:600;
+  color:var(--ink);z-index:2;font-variant-numeric:tabular-nums}
+.rcvda-lottery .bl-cnt{position:absolute;left:9px;top:50%;transform:translateY(-50%);font-size:.68rem;color:rgba(255,255,255,.92);z-index:2;font-weight:600}
+.rcvda-lottery .j-funderBars .barrow{grid-template-columns:185px 1fr}
+.rcvda-lottery .j-compareBars .barrow{grid-template-columns:210px 1fr}
+.rcvda-lottery .j-compareBars .bl-track{height:34px}
+.rcvda-lottery .barrow.tv .bl-name .tvtag{font-size:.6rem;letter-spacing:.05em;text-transform:uppercase;color:var(--tv);font-weight:800;
+  border:1px solid var(--tv);border-radius:4px;padding:1px 4px}
+
+/* Trend chart */
+.rcvda-lottery .chart-box{width:100%;overflow-x:auto}
+.rcvda-lottery svg.trend{display:block;width:100%;height:auto;font-family:inherit}
+.rcvda-lottery .trend .axis text,.rcvda-lottery .trend text{fill:var(--muted);font-size:11px;font-variant-numeric:tabular-nums}
+.rcvda-lottery .trend .gridline{stroke:var(--grid);stroke-width:1}
+.rcvda-lottery .trend .axisline{stroke:var(--border-strong);stroke-width:1}
+.rcvda-lottery .legend{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:12px}
+.rcvda-lottery .legend .li{display:inline-flex;align-items:center;gap:7px;font-size:.78rem;color:var(--muted)}
+.rcvda-lottery .legend .li .sw{width:11px;height:11px;border-radius:3px}
+.rcvda-lottery .crosshair{stroke:var(--border-strong);stroke-width:1;stroke-dasharray:3 3}
+
+/* Table */
+.rcvda-lottery .tbl-scroll{overflow-x:auto}
+.rcvda-lottery table.rec{width:100%;border-collapse:collapse;font-size:.82rem}
+.rcvda-lottery table.rec th{text-align:left;font-size:.7rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:700;
+  padding:0 12px 10px;border-bottom:1px solid var(--border);white-space:nowrap;cursor:pointer;user-select:none}
+.rcvda-lottery table.rec th.num,.rcvda-lottery table.rec td.num{text-align:right;font-variant-numeric:tabular-nums}
+.rcvda-lottery table.rec th .arr{color:var(--accent);font-size:10px}
+.rcvda-lottery table.rec td{padding:10px 12px;border-bottom:1px solid var(--border)}
+.rcvda-lottery table.rec tbody tr:hover{background:var(--panel-2)}
+.rcvda-lottery table.rec td.rank{color:var(--faint);font-variant-numeric:tabular-nums;width:34px}
+.rcvda-lottery table.rec td.org{color:var(--ink);font-weight:600}
+.rcvda-lottery table.rec td.la{color:var(--muted);white-space:nowrap}
+.rcvda-lottery .tt-dot{display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;vertical-align:middle}
+.rcvda-lottery .empty{color:var(--muted);text-align:center;padding:30px;font-size:.9rem}
+.rcvda-lottery .loading{padding:40px;text-align:center;color:var(--muted);font-size:.9rem}
+
+/* Tooltip (appended to body; dedicated theme-aware tokens, never white-on-white) */
+.rcvda-lottery-tip{position:fixed;pointer-events:none;z-index:2147483000;background:var(--tip-bg,#0E1F40);color:var(--tip-ink,#fff);font-size:12px;
+  padding:8px 11px;border-radius:8px;box-shadow:0 6px 20px rgba(0,0,0,.25);opacity:0;transition:opacity .12s;max-width:240px;line-height:1.45}
+.rcvda-lottery-tip .tt-h{font-weight:800;margin-bottom:3px;color:var(--tip-ink,#fff)}
+html[data-theme="dark"] .rcvda-lottery-tip{--tip-bg:var(--wp--preset--color--surface,#16284A);--tip-ink:var(--wp--preset--color--contrast,#E8EEF6)}
+@media (prefers-color-scheme:dark){html:not([data-theme]) .rcvda-lottery-tip{--tip-bg:var(--wp--preset--color--surface,#16284A);--tip-ink:var(--wp--preset--color--contrast,#E8EEF6)}}
+
+.rcvda-lottery footer{margin-top:34px;padding-top:18px;border-top:1px solid var(--border);color:var(--muted);font-size:.75rem;line-height:1.6}
+.rcvda-lottery footer b{color:var(--text);font-weight:700}
+
+@media (max-width:900px){
+  .rcvda-lottery .kpis{grid-template-columns:repeat(2,1fr)}
+  .rcvda-lottery .grid{grid-template-columns:1fr}
+  .rcvda-lottery .barrow{grid-template-columns:120px 1fr}
+}
+@media (max-width:560px){
+  .rcvda-lottery .kpis{grid-template-columns:1fr 1fr}
+  .rcvda-lottery .kpi .k-label{font-size:.66rem}
+}
+@media (prefers-reduced-motion:reduce){.rcvda-lottery *{transition:none!important}}
