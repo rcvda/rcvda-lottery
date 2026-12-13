@@ -3,7 +3,7 @@ Contributors: RCVDA
 Requires at least: 6.0
 Tested up to: 6.6
 Stable tag: 0.1.0
-License: GPLv2 or later
+License: MIT
 
 "30 Years of the National Lottery" — a dashboard of every National Lottery good-cause grant awarded to organisations across the North East, 1995-2026.
 

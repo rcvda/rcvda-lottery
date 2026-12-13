@@ -4,7 +4,7 @@
  * Description:       "30 Years of the National Lottery" funding dashboard. Renders every National Lottery good-cause grant awarded to organisations across the North East, 1995-2026 — by area, theme, funder and year, in cash or real terms, as totals or per resident, with a Tees Valley lens — via the [rcvda_lottery] shortcode. Data is read live from the public open-data repo over the jsDelivr CDN, with automatic fallback to a bundled copy. Data lives in rcvda/north-east-lottery-funding.
  * Version:           0.1.0
  * Author:            RCVDA
- * License:           GPL-2.0-or-later
+ * License:           MIT
  * Text Domain:       rcvda-lottery
  * Update URI:        https://github.com/rcvda/rcvda-lottery
  * Primary Branch:    main
